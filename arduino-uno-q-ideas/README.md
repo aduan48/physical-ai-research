@@ -38,9 +38,10 @@ Each folder has its own linked parts list. Buy these two first, since almost eve
 ## The projects
 | Folder | Projects | Time |
 |---|---|---|
-| [easy/](easy/README.md) | E1 "Hey Arduino" weather buddy · E2 machine "sick sound" detector | a weekend each |
-| [medium/](medium/README.md) | M1 Maine bird-feeder species cam · M2 dining-hall plate-waste scale | 3–6 weeks each |
-| [hard/](hard/README.md) | H1 talk-to-it robot rover · H2 private fall-alert room monitor | a semester each |
+| [easy/](easy/README.md) | E1 "Hey Arduino" weather buddy · E2 machine "sick sound" detector · **E3 wave-to-drive rover** | a weekend each |
+| [medium/](medium/README.md) | M1 Maine bird-feeder species cam · M2 dining-hall plate-waste scale · **M3 gesture-controlled drone** · **M4 self-driving mini car** | 3–6 weeks each |
+| [hard/](hard/README.md) | H1 talk-to-it robot rover · H2 private fall-alert room monitor · **H3 sidewalk crack-mapping rover** · **H4 mapping drone with AI companion computer** | a semester each |
+| [portfolio-standouts/](portfolio-standouts/README.md) | P1 lidar SLAM rover · P2 drone + rover team · P3 open-source Brick + AI benchmark · P4 real Maine pilot with numbers | the ones to show recruiters |
 
 Each folder has the full walkthrough, what you'll learn, and a parts list with links.
 
@@ -48,7 +49,7 @@ Each folder has the full walkthrough, what you'll learn, and a parts list with l
 Each project has a **You'll learn** line and a **Do by hand** step, so you build real coding and hardware skill, not just stack Bricks. See [LEARNING.md](LEARNING.md) for the skill path and how to turn each build into a portfolio piece.
 
 ## Suggested order
-E2 → E1 → M1 → M2 → H2 or H1. E2 teaches Bridge + Bricks + alerts in one weekend. Everything after reuses it.
+E2 → E1 → E3 → M1 or M3 → M2 or M4 → one hard project → one portfolio standout. E2 teaches Bridge + Bricks + alerts in one weekend. Everything after reuses it.
 
 ## Sources
 - [A1] Arduino UNO Q product page, Arduino — https://www.arduino.cc/product-uno-q (accessed 2026-12-01). 2GB/4GB variants, 4GB recommended standalone, LED matrix, Qwiic, 7–24 V input, App Lab + Bricks, PD hub required, App Lab on macOS 11+.
@@ -62,3 +63,13 @@ E2 → E1 → M1 → M2 → H2 or H1. E2 teaches Bridge + Bricks + alerts in one
 - [A9] Telegram Bot Brick README — https://github.com/arduino/app-bricks-py/tree/main/src/arduino/app_bricks/telegram_bot (accessed 2026-12-01).
 - [A10] `arduino/app-bricks-examples` repo, example list — https://github.com/arduino/app-bricks-examples (accessed 2026-12-01).
 - [A11] Pose Estimation Brick README — https://github.com/arduino/app-bricks-py/tree/main/src/arduino/app_bricks/pose_estimation (accessed 2026-12-01).
+- [A12] Crazyflie 2.1+ product page, Bitcraze — https://www.bitcraze.io/products/crazyflie-2-1-plus/ (accessed 2026-12-01). 29 g takeoff weight, 7 min flight time, 15 g max payload.
+- [A13] Flow deck v2, Bitcraze Store — https://store.bitcraze.io/products/flow-deck-v2 (accessed 2026-12-01). ToF height up to 4 m, optical flow, stable hover.
+- [A14] Crazyflie Python library docs, Bitcraze — https://www.bitcraze.io/documentation/repository/crazyflie-lib-python/master/ (accessed 2026-12-01). Motion Commander, swarm interface, Crazyradio.
+- [A15] Recreational Flyers, FAA — https://www.faa.gov/uas/recreational_flyers (accessed 2026-12-01). Register at 250 g (0.55 lb) or more; TRUST required by law, free and online.
+- [A16] Donkey Car docs — https://docs.donkeycar.com/ (accessed 2026-12-01). DIY self-driving car platform; autopilot, simulator, stop-sign detection.
+- [A17] Companion Computers, ArduPilot Dev docs — https://ardupilot.org/dev/docs/companion-computers.html (accessed 2026-12-01). MAVLink link to the flight controller; companion gets all telemetry incl. GPS.
+- [A18] Using Pymavlink Libraries, MAVLink Guide — https://mavlink.io/en/mavgen_python/ (accessed 2026-12-01).
+- [A19] Certificated Remote Pilots including Commercial Operators, FAA — https://www.faa.gov/uas/commercial_operators (accessed 2026-12-01). Page loaded; read only its title.
+- [A20] Slamtec RPLIDAR A1, Adafruit — https://www.adafruit.com/product/4010 (accessed 2026-12-01). 12 m range, 2–10 Hz, 5 V power, 3 V TTL serial.
+- [A21] arduino/app-bricks-py repo, GitHub — https://github.com/arduino/app-bricks-py (accessed 2026-12-01).

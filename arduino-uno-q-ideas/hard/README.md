@@ -50,3 +50,46 @@ Also: a USB-C PD power bank for the hub if you run the board away from a wall pl
 6. Only test on yourself and willing friends. A real pilot needs a care facility partner and consent rules.
 **You'll learn:** pose keypoints and geometry, state machines with timers, measuring false-alarm rate, privacy-by-design. **Do by hand:** write the "down" rule from keypoints yourself and report precision/recall on your test falls.
 **Time:** a semester. The hard part is cutting false alarms, not the code.
+
+---
+
+# Drone and rover add-ons (hard)
+
+## Parts to buy (H3, H4)
+Links checked 2026-12-01. Prices not listed.
+
+| Part | For | Needed? |
+|---|---|---|
+| [DFRobot Devastator Tank Platform](https://www.dfrobot.com/product-1219.html) | H3 | Yes. Tracks handle sidewalks better than small wheels |
+| [Adafruit Mini GPS PA1010D (STEMMA QT / I2C)](https://www.adafruit.com/product/4415) | H3 | Yes. Plugs into the Qwiic port |
+| [Adafruit TB6612 Motor Driver](https://www.adafruit.com/product/2448) or [Arduino Motor Shield Rev3](https://store.arduino.cc/products/arduino-motor-shield-rev3) | H3 | Yes. Check current rating vs. the tank's motors |
+| [Holybro X500 V2 frame kit](https://holybro.com/products/x500-v2-kits) | H4 | Yes |
+| [Holybro Pixhawk 6C flight controller](https://holybro.com/products/pixhawk-6c) | H4 | Yes. Runs ArduPilot; the UNO Q never flies the drone itself |
+| [Logitech C270 webcam](https://www.logitech.com/en-us/products/webcams/c270-hd-webcam.960-000694.html) + [Arduino USB-C hub](https://store.arduino.cc/products/usb-c-hub-8-in-1) | H3, H4 | Yes |
+| Batteries, charger, radio transmitter for H4 | H4 | Yes. Pick from the X500 kit page; get advice from a drone club |
+
+## H3. Sidewalk crack and pothole mapping rover
+**What it does:** A tracked rover drives a campus path with a camera looking down. It finds cracks and potholes and pins each one on a map with GPS.
+**AI:** your own crack/pothole detector, trained in Edge Impulse and run by `video_objectdetection` [A5].
+**Links to research:** CR-3 (slow manual road surveys in Maine towns).
+**Walkthrough:**
+1. Build the tank. Reuse your E3 motor code.
+2. Add GPS. Log position once a second to SQLite.
+3. Push the rover by hand first and collect images. Label cracks and potholes. Train.
+4. Each detection → save photo + GPS + confidence. Show a map in `web_ui`.
+5. Drive it on a path with Colby Facilities' permission. Compare its finds to a person walking the same path.
+**You'll learn:** outdoor robotics (GPS error, bumps, glare, cold batteries), geospatial data, field testing.
+**Time:** a semester.
+
+## H4. Mapping drone with an AI companion computer
+**What it does:** A real drone flies a survey pattern over a field or woodlot. The UNO Q rides along, reads the drone's position, takes geotagged photos, and flags things of interest (stressed plants, dead trees).
+**How it works:** ArduPilot on the Pixhawk flies the drone. The UNO Q is a "companion computer": it talks to the autopilot over MAVLink and gets all its telemetry, including GPS, then makes decisions like "take a photo here" [A17]. In Python you use pymavlink [A18].
+**Links to research:** FOR-2 (forest inventory), AG-2 (blueberry field maps) — two of the top-ranked opportunities.
+**Rules:** this drone is over 250 g, so you must register it. Recreational flyers must also pass TRUST [A15]. If the flight is for a farm, a company or paid work, you likely need a Part 107 remote pilot certificate [A19]. Check Colby's drone policy and fly only where allowed.
+**Walkthrough:**
+1. Build and fly the X500 manually first. Join a club or find an experienced pilot. This step is not optional.
+2. On the bench (props off), connect the UNO Q to the Pixhawk by USB through the hub (simplest; a serial telemetry port also works if you check voltage levels). Read GPS and altitude with pymavlink.
+3. Trigger a webcam photo every N meters. Save it with its GPS tag.
+4. After landing, run your model on the photos and draw a map. Later, try running it in the air.
+**You'll learn:** MAVLink, autopilots, mission planning, flight safety, aerial imaging.
+**Time:** a semester or more. The hardest part is safe, legal flying, not code.
