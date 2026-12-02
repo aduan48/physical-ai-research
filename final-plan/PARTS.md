@@ -1,36 +1,39 @@
-# Parts to Buy (on top of the Arduino UNO Q 4GB)
+# Parts to Buy (scratch-built wheeled rover)
 
-**Budget sheet:** every price below is also in [budget.csv](budget.csv). It opens in Excel or Google Sheets for budget requests.
+**Budget sheet:** every price is in [budget.csv](budget.csv). It opens in Excel or Google Sheets for budget requests.
 
-**Key takeaway:** the must-buy list is **$245.75 + €29.99** (about 8 parts). The lidar is 40% of it. Prices were read from each store page on 2026-12-01 [F#]. Arduino's store shows euros incl. VAT; your US price may differ. Items marked "price not checked" you can source anywhere.
+**Key takeaway:** the must-buy parts with checked prices total **$502.36 + €29.99** (prices read 2026-12-01). The four motors are the biggest cost ($215.80). The lidar is next ($99.95). Arduino's store lists prices in euros incl. VAT. A few cheap items are "price not checked"; get a quote for those.
+
+## Kit or scratch? (author analysis)
+- **Scratch build, with wheels (chosen).** You design the frame in CAD and 3D-print it. You choose and wire every motor. You learn CAD, tolerances, power and drivetrain. It costs more, mostly because of motors with encoders.
+- **Tracks from scratch: not recommended.** Track tension, links that slip off, and custom sprockets eat weeks before any lidar work.
+- **Kit (Devastator, $84.90 [F3]):** cheapest and fastest. It's kept in the budget sheet as an "alternative" row if the budget request comes back small.
 
 ## Must buy
-| # | Part | Why you need it | Price | Source |
+| Part | Qty | Why | Unit price | Source |
 |---|---|---|---|---|
-| 1 | [Slamtec RPLIDAR A1](https://www.adafruit.com/product/4010) | The 360° laser scanner. Comes with a USB-serial dongle, so it plugs into the hub | $99.95 | [F1] |
-| 2 | [DFRobot Devastator tank, metal gear motor](https://www.dfrobot.com/product-1477.html) | Tracks climb over small debris and cables better than wheels (author analysis). 3 kg payload | $84.90 | [F3] |
-| 3 | [Adafruit TB6612 motor driver](https://www.adafruit.com/product/2448) | Lets the UNO Q's pins control motor speed and direction | $6.95 | [F5] |
-| 4 | [Adafruit BNO085 IMU (Qwiic)](https://www.adafruit.com/product/4754) | Knows which way the rover is turned. Keeps the map from bending. Plugs into the UNO Q's Qwiic port, no soldering | $29.50 | [F6] |
-| 5 | [Arduino Modulino Distance](https://store.arduino.cc/products/modulino-distance) | Front "about to hit something" sensor for the safety stop | €13,10 | [F8] |
-| 6 | [Arduino USB-C Hub 8-in-1](https://store.arduino.cc/products/usb-c-hub-8-in-1) | Lidar + webcam plug in here; the hub passes power from the power bank to the board | €16,89 | [F9] |
-| 7 | [Adafruit 4×AA holder with switch](https://www.adafruit.com/product/830) | Separate motor battery: ~6 V, matches the motors' 6 V rating | $2.95 | [F7][F3] |
-| 8 | [SparkFun basic multimeter](https://www.sparkfun.com/products/12966) | Check every voltage before you plug anything in | $21.50 | [F10] |
-| | **Total** | | **$245.75 + €29.99** | |
+| [Slamtec RPLIDAR A1](https://www.adafruit.com/product/4010) | 1 | 360° laser scanner; USB dongle included | $99.95 | [F1] |
+| [Pololu 25D 12V 47:1 gearmotor, 48 CPR encoder](https://www.pololu.com/product/4865) | 4 | One per wheel. 170 RPM, 1.8 A stall. Encoders count wheel turns for odometry. 4 mm D-shaft | $53.95 | [F22] |
+| [Pololu 25D bracket pair](https://www.pololu.com/product/2676) | 2 | Bolt motors to your printed frame (M3) | $10.95 | [F23] |
+| [Pololu 80×10 mm wheel 2-pack](https://www.pololu.com/product/3690) | 2 | Fits the 4 mm D-shaft directly; no hub needed | $11.95 | [F24] |
+| [Pololu DRV8874 motor driver](https://www.pololu.com/product/4035) | 2 | One per side; each drives 2 motors. 4.5–37 V, 2.1 A continuous, 3.3 V logic OK, current-sense pin for jam detection | $11.94 | [F25] |
+| [Adafruit 8×AA holder with switch](https://www.adafruit.com/product/875) | 1 | Motor battery: 9.6 V NiMH or 12 V alkaline. The switch is your motor kill switch | $5.95 | [F26] |
+| [Adafruit BNO085 IMU (Qwiic)](https://www.adafruit.com/product/4754) | 1 | Heading, keeps the map straight; no soldering | $29.50 | [F6] |
+| [Logitech C270 webcam](https://www.logitech.com/en-us/products/webcams/c270-hd-webcam.960-000694.html) | 1 | Live video for the pilot; person detection. 720p, 55° view | $29.99 list | [F27] |
+| [Prusament PLA, 1 kg](https://www.prusa3d.com/product/prusament-pla-prusa-galaxy-black-1kg/) | 1 | Frame material. Skip if a campus makerspace supplies filament | $29.99 | [F30] |
+| [SparkFun multimeter](https://www.sparkfun.com/products/12966) | 1 | Check voltages before connecting | $21.50 | [F10] |
+| [Arduino Modulino Distance](https://store.arduino.cc/products/modulino-distance) | 1 | Front safety stop, Qwiic | €13,10 | [F8] |
+| [Arduino USB-C Hub 8-in-1](https://store.arduino.cc/products/usb-c-hub-8-in-1) | 1 | Lidar + webcam plug in; passes PD power to the board | €16,89 | [F9] |
 
-## Also needed (price not checked)
-- **USB-C PD power bank** that the hub can pass through. Powers the board, lidar and webcam. Without PD power the UNO Q won't boot standalone [A1].
-- **AA batteries** (NiMH rechargeables are cheaper long-term).
-- Jumper wires, a small breadboard, M3 standoffs and screws, zip ties, double-sided foam tape.
-- Something flat on top of the tank (a cut piece of plywood or acrylic) to mount the lidar high and level.
+**Price not checked:** USB-C PD power bank, 8 AA NiMH batteries + charger, M3 screw/nut/heat-set insert kit, wire and jumpers.
 
-## Nice to have
-| Part | Why | Price |
-|---|---|---|
-| [Logitech C270 webcam](https://www.logitech.com/en-us/products/webcams/c270-hd-webcam.960-000694.html) | Stretch goal: spot people and photograph what the rover found | not checked |
-| [Devastator, plastic gear version](https://www.dfrobot.com/product-1219.html) | Saves $15 vs. #2. Fine on flat indoor floors | $69.90 [F4] |
-| [Adafruit Mini Round Robot Chassis](https://www.adafruit.com/product/3216) | Cheapest start for desk tests only; too small for debris | $19.95 [F21] |
+## Ways to cut cost
+- Put encoders on only 2 motors (one per side). Pololu sells the same motor without an encoder as item #3229 [F22]; I did not check its price.
+- Use the Devastator kit instead of the 4 motors + brackets + wheels + filament ($291.59 of rows → $84.90). You lose the CAD part of the project.
+- The C270 was on sale for $19.99 on 2026-12-01 [F27]; the sheet uses the $29.99 list price to be safe.
 
 ## Watch out
-- **Motor current vs. driver.** The metal motors draw up to 2.3 A when stalled [F3]. The TB6612 is rated 1.2 A continuous per channel, 3 A for ~20 ms [F5]. If the tracks jam, the driver can overheat. Fix: ramp speed up slowly, and cut power in code if the rover is commanded to move but the IMU says it isn't (author analysis). If this becomes a problem, upgrade to a bigger driver.
-- **Cheaper lidar?** Time-of-flight lidars like the LD19 exist for similar money, but the Waveshare page lists it as discontinued [F20]. The RPLIDAR A1 has an official ROS 2 driver [F15], which matters more than a few dollars.
-- **Logic levels.** TB6612 accepts 2.7–5 V logic [F5]. Check the UNO Q pinout before wiring.
+- **Stock:** on 2026-12-01 the Adafruit 8×AA holder and the Prusament filament were listed out of stock [F26][F30]. Pololu items were listed with backorders allowed [F22]. Order early or swap for equivalents.
+- **Encoder voltage:** the encoders need 3.5–20 V [F22], so power them from 5 V. Then **measure the A/B output with your multimeter** before connecting it to the UNO Q. If it reads ~5 V, add a resistor voltage divider. Check the UNO Q pinout for the safe input voltage.
+- **Driver current:** two motors in parallel stall at about 2 × 1.8 A = 3.6 A [F22], under the DRV8874's 4.4 A default limit [F25]. Still, cut power in code if the current-sense pin reads high for more than a second (author analysis).
+- **Old parts not needed now:** the TB6612 and 4×AA holder from the first plan are too weak for 4 motors and too low-voltage for 12 V motors.

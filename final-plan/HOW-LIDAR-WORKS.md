@@ -39,7 +39,7 @@ For search and rescue, **gray matters most**. It shows the rescuer exactly which
 ## 4. The hard part: where am I? (SLAM)
 To place a scan on the map, you need to know where the robot was when it took it. But you need the map to know where you are. SLAM solves both together:
 
-1. **Predict.** Guess how far you moved: from wheel encoders, the IMU, or by comparing two lidar scans. rf2o does that last one, using lidar only. That suits a tank whose tracks slip [F16].
+1. **Predict.** Guess how far you moved: from wheel encoders, the IMU, or by comparing two lidar scans. rf2o does that last one, using lidar only. That helps when wheels slip, which skid-steer wheels do every time they turn [F16].
 2. **Scan match.** Slide and rotate the new scan until it lines up best with the map. The best fit corrects your guess. The classic algorithm is ICP (iterative closest point). You'll write this yourself in week 3.
 3. **Loop closure.** Small errors add up, so a long hallway slowly bends. When the robot returns somewhere it's been, it recognizes the place and pulls the whole map back into shape. slam_toolbox does this with a "pose graph" [F14].
 

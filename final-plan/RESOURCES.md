@@ -14,7 +14,7 @@
 | Resource | What it's for | Source |
 |---|---|---|
 | [ROS 2 docs](https://docs.ros.org/en) | Install ROS 2, then do the beginner CLI and client-library tutorials | [F19] |
-| [Nav2 docs](https://docs.nav2.org/) | "First-Time Robot Setup Guide" and "Navigating while Mapping (SLAM)" tutorial | [F17] |
+| [Nav2 docs](https://docs.nav2.org/) | Path planning for auto mode: "First-Time Robot Setup Guide" and "Navigating while Mapping (SLAM)" tutorial | [F17] |
 | Arduino App Lab examples | How Bridge works between sketch and Python | [A10] |
 
 ## Code you'll use
@@ -38,4 +38,4 @@
 ## Suggested first week
 1. Watch the first 2–3 Robot Mapping lectures [F18].
 2. Install ROS 2 on your laptop (or in a Docker container) and do the turtlesim tutorial [F19].
-3. Order the parts in [PARTS.md](PARTS.md). Lidar and tank first; they take longest to ship.
+3. Order the parts in [PARTS.md](PARTS.md). Lidar and motors first; Pololu items may be on backorder.

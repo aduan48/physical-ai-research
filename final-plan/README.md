@@ -1,6 +1,6 @@
 # Final Plan: Search-and-Rescue Mapping Rover
 
-**Key takeaway:** build a small tracked rover that drives into a space people can't easily enter (a mock collapsed room, a crawlspace, a dark basement). It carries a spinning lidar, builds a floor map as it goes, and hands that map to a responder before anyone goes in. It runs on your Arduino UNO Q (4GB). Extra parts cost about **$246 + €30** at prices checked on 2026-12-01 ([PARTS.md](PARTS.md)).
+**Key takeaway:** design and build (CAD + 3D print) a 4-wheel rover with two modes: you pilot it from your phone, or it explores on its own, into a space people can't easily enter (a mock collapsed room, a crawlspace, a dark basement). The app shows live video and a map that grows as the lidar scans, so a responder sees the space before anyone goes in. It runs on your Arduino UNO Q (4GB). Parts with checked prices cost **$502.36 + €29.99** (2026-12-01, [budget.csv](budget.csv)).
 
 This replaces idea P1 (lidar SLAM rover) in [../arduino-uno-q-ideas/portfolio-standouts/](../arduino-uno-q-ideas/portfolio-standouts/README.md). Same core tech, different goal: not "map a hallway" but "map a space nobody can see into, and show it in a way a rescuer can use."
 
@@ -10,7 +10,7 @@ This replaces idea P1 (lidar SLAM rover) in [../arduino-uno-q-ideas/portfolio-st
 | [budget.csv](budget.csv) | Budget sheet: every part, qty, price, link, date checked. Opens in Excel/Sheets |
 | [PARTS.md](PARTS.md) | What to buy beyond the UNO Q, with checked prices and links |
 | [HOW-LIDAR-WORKS.md](HOW-LIDAR-WORKS.md) | How lidar measures distance, how scans become a map, what SLAM is |
-| [BUILD-GUIDE.md](BUILD-GUIDE.md) | Wiring, power, software, and a 12-week build plan |
+| [BUILD-GUIDE.md](BUILD-GUIDE.md) | CAD frame design, power, wiring, firmware, the pilot app with live video + map, auto-explore mode, and a 16-week plan |
 | [RESOURCES.md](RESOURCES.md) | Free courses, code, docs, and test standards to learn from |
 
 ## Why search and rescue
@@ -19,11 +19,12 @@ This replaces idea P1 (lidar SLAM rover) in [../arduino-uno-q-ideas/portfolio-st
 - Link to this repo's research: the candidate sector "public safety and search and rescue" in `CLAUDE.md`. Not yet researched; this build could be the first evidence for it.
 
 ## What the rover does (the demo)
-1. A responder drives it by laptop (Wi-Fi) into a space they can't see into.
+1. A responder opens a web page on their phone and drives the rover with a thumb joystick, watching live video, into a space they can't see into.
 2. The lidar scans 360° several times a second. The rover builds a 2D map as it moves.
-3. The map shows **open space** (white), **walls and debris** (black), and **never-seen space** (gray). The gray tells the rescuer "we don't know what's here yet."
-4. Stretch goal: a webcam flags people-shaped objects and pins them on the map.
-5. When it's done, the rover drives back to its start point on its own, using the map it just made.
+3. The map updates live on the same page. It shows **open space** (white), **walls and debris** (black), and **never-seen space** (gray). The gray tells the rescuer "we don't know what's here yet."
+4. Stretch goal: the camera flags people and pins them on the map.
+5. Or flip to **Auto**: it explores on its own, driving toward the gray edges of the map until there are none left.
+6. When it's done, the rover drives back to its start point on its own, using the map it just made.
 
 ## Be honest about the limits (author analysis)
 - The RPLIDAR A1 is a **2D** sensor rated for 0–40 °C [F2]. It sees one flat slice of the world. Real rubble needs 3D lidar and a much tougher robot. This is a **proof of concept**, not a field tool.
@@ -53,5 +54,19 @@ All accessed 2026-12-01. Prices change; check before buying.
 - [F19] ros2_documentation, GitHub — https://github.com/ros2/ros2_documentation. Source of the official ROS 2 docs hosted at https://docs.ros.org/en.
 - [F20] Waveshare D300 / LD19 DTOF lidar — https://www.waveshare.com/dtof-lidar-ld19.htm. Time-of-flight; 0.02–12 m; 5–13 Hz; 4,500 samples/s; page marks it **discontinued** ($95.99).
 - [F21] Adafruit Mini Round Robot Chassis Kit — https://www.adafruit.com/product/3216. $19.95; 3–6 V motors.
+
+- [F22] Pololu 47:1 Metal Gearmotor 25Dx67L mm MP 12V with 48 CPR Encoder (#4865) — https://www.pololu.com/product/4865. $53.95; 4 mm D-shaft; 170 RPM; 1.8 A stall; encoder Vcc 3.5–20 V; 2,248.86 counts per output turn; no-encoder version is #3229.
+- [F23] Pololu 25D mm Metal Gearmotor Bracket Pair (#2676) — https://www.pololu.com/product/2676. $10.95; M3 screws.
+- [F24] Pololu Multi-Hub Wheel 80×10 mm, 2-pack (#3690) — https://www.pololu.com/product/3690. $11.95; collet for 4 mm D-shafts on 25D motors.
+- [F25] Pololu DRV8874 Single Brushed DC Motor Driver Carrier (#4035) — https://www.pololu.com/product/4035. $11.94; 4.5–37 V; 2.1 A continuous; 4.4 A default current limit; 1.8–5.5 V logic; phase/enable mode; current-sense ~1.1 V/A.
+- [F26] Adafruit 8×AA battery holder with switch (#875) — https://www.adafruit.com/product/875. $5.95; 12 V alkaline / 9.6 V NiMH; out of stock on 2026-12-01.
+- [F27] Logitech C270 HD Webcam — https://www.logitech.com/en-us/products/webcams/c270-hd-webcam.960-000694.html. $29.99 list ($19.99 sale); 720p/30 fps; 55° diagonal view.
+- [F28] web_ui Brick README, Arduino — https://github.com/arduino/app-bricks-py/tree/main/src/arduino/app_bricks/web_ui. Web server on port 7000; WebSockets; `on_message`, `send_message`, `expose_camera` (MJPEG to an `<img>`).
+- [F29] video_objectdetection Brick README, Arduino — https://github.com/arduino/app-bricks-py/tree/main/src/arduino/app_bricks/video_objectdetection. Real-time detection from a USB camera; example `on_detect("person", ...)`.
+- [F30] Prusament PLA Prusa Galaxy Black 1 kg, Prusa — https://www.prusa3d.com/product/prusament-pla-prusa-galaxy-black-1kg/. $29.99; out of stock on 2026-12-01.
+- [F31] Adafruit Black Nylon Screw and Stand-off Set, M2.5 (#3299) — https://www.adafruit.com/product/3299. $16.95; 380 pieces.
+- [F32] Onshape for Education, PTC — https://www.onshape.com/en/education. Browser-based CAD with education plans; free terms not confirmed on this page.
+
+F5 (TB6612) and F7 (4×AA holder) are no longer in the plan; kept so numbering stays stable.
 
 UNO Q facts (7–24 V input, Qwiic connector, PD hub needed in standalone mode, Docker) are from [A1]/[A2] in [../arduino-uno-q-ideas/README.md](../arduino-uno-q-ideas/README.md#sources).
