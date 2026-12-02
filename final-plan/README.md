@@ -7,6 +7,7 @@ This replaces idea P1 (lidar SLAM rover) in [../arduino-uno-q-ideas/portfolio-st
 ## Files in this folder
 | File | What's in it |
 |---|---|
+| [budget.csv](budget.csv) | Budget sheet: every part, qty, price, link, date checked. Opens in Excel/Sheets |
 | [PARTS.md](PARTS.md) | What to buy beyond the UNO Q, with checked prices and links |
 | [HOW-LIDAR-WORKS.md](HOW-LIDAR-WORKS.md) | How lidar measures distance, how scans become a map, what SLAM is |
 | [BUILD-GUIDE.md](BUILD-GUIDE.md) | Wiring, power, software, and a 12-week build plan |

@@ -1,5 +1,7 @@
 # Parts to Buy (on top of the Arduino UNO Q 4GB)
 
+**Budget sheet:** every price below is also in [budget.csv](budget.csv). It opens in Excel or Google Sheets for budget requests.
+
 **Key takeaway:** the must-buy list is **$245.75 + €29.99** (about 8 parts). The lidar is 40% of it. Prices were read from each store page on 2026-12-01 [F#]. Arduino's store shows euros incl. VAT; your US price may differ. Items marked "price not checked" you can source anywhere.
 
 ## Must buy
