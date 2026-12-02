@@ -1,6 +1,6 @@
 # Parts to Buy (scratch-built wheeled rover)
 
-**Budget sheet:** every price is in [budget.csv](budget.csv). It opens in Excel or Google Sheets for budget requests.
+**Budget sheet:** every price is in [budget.csv](budget.csv). It opens in Excel or Google Sheets for budget requests. A `phase` column splits it: **phase 1 (lidar system only) = $150.95 + €16.89**, phase 2 = the rover, and the JPL OSR upgrade as a later line.
 
 **Key takeaway:** the must-buy parts with checked prices total **$502.36 + €29.99** (prices read 2026-12-01). The four motors are the biggest cost ($215.80). The lidar is next ($99.95). Arduino's store lists prices in euros incl. VAT. A few cheap items are "price not checked"; get a quote for those.
 

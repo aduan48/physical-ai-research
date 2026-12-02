@@ -1,25 +1,28 @@
-item,category,priority,qty,unit_price,currency,subtotal,vendor,link,source,price_checked
-Slamtec RPLIDAR A1 (USB dongle included),sensor,must,1,99.95,USD,99.95,Adafruit,https://www.adafruit.com/product/4010,F1,2026-12-01
-Pololu 25D 12V 47:1 gearmotor with 48 CPR encoder (#4865),drivetrain,must,4,53.95,USD,215.80,Pololu,https://www.pololu.com/product/4865,F22,2026-12-01
-Pololu 25D gearmotor bracket pair (#2676),drivetrain,must,2,10.95,USD,21.90,Pololu,https://www.pololu.com/product/2676,F23,2026-12-01
-Pololu multi-hub wheel 80x10mm 2-pack (#3690),drivetrain,must,2,11.95,USD,23.90,Pololu,https://www.pololu.com/product/3690,F24,2026-12-01
-"Pololu DRV8874 single motor driver (#4035), one per side",electronics,must,2,11.94,USD,23.88,Pololu,https://www.pololu.com/product/4035,F25,2026-12-01
-"Adafruit 8xAA battery holder with switch (#875), motor battery",power,must,1,5.95,USD,5.95,Adafruit,https://www.adafruit.com/product/875,F26,2026-12-01
-Adafruit BNO085 IMU (Qwiic),sensor,must,1,29.50,USD,29.50,Adafruit,https://www.adafruit.com/product/4754,F6,2026-12-01
-Logitech C270 webcam (list price; was on sale for $19.99),camera,must,1,29.99,USD,29.99,Logitech,https://www.logitech.com/en-us/products/webcams/c270-hd-webcam.960-000694.html,F27,2026-12-01
-Prusament PLA 1 kg filament (skip if makerspace supplies it),frame,must,1,29.99,USD,29.99,Prusa,https://www.prusa3d.com/product/prusament-pla-prusa-galaxy-black-1kg/,F30,2026-12-01
-SparkFun basic multimeter,tools,must,1,21.50,USD,21.50,SparkFun,https://www.sparkfun.com/products/12966,F10,2026-12-01
-Arduino Modulino Distance,sensor,must,1,13.10,EUR,13.10,Arduino Store,https://store.arduino.cc/products/modulino-distance,F8,2026-12-01
-Arduino USB-C Hub 8-in-1,power,must,1,16.89,EUR,16.89,Arduino Store,https://store.arduino.cc/products/usb-c-hub-8-in-1,F9,2026-12-01
-USB-C PD power bank (board + lidar + camera),power,must,1,,,,any,,not checked,
-AA NiMH batteries + charger,power,must,8,,,,any,,not checked,
-M3 screw/nut/heat-set insert assortment,frame,must,1,,,,any,,not checked,
-"Wire (22 AWG), jumpers, small breadboard, zip ties",electronics,must,1,,,,any,,not checked,
-Resistors for encoder voltage dividers (only if encoder outputs are 5 V),electronics,maybe,1,,,,any,,not checked,
-Adafruit nylon M2.5 standoff set (board mounting),frame,optional,1,16.95,USD,16.95,Adafruit,https://www.adafruit.com/product/3299,F31,2026-12-01
-Wider-angle USB webcam (easier piloting than 55 deg),camera,optional,1,,,,any,,not checked,
-"Second Arduino Modulino Distance (rear, for safe reversing in auto mode)",sensor,optional,1,13.10,EUR,13.10,Arduino Store,https://store.arduino.cc/products/modulino-distance,F8,2026-12-01
-ALTERNATIVE to drivetrain rows: DFRobot Devastator kit (metal motors),drivetrain,alternative,1,84.90,USD,84.90,DFRobot,https://www.dfrobot.com/product-1477.html,F3,2026-12-01
-Arduino UNO Q 4GB (already owned),brain,owned,1,79.00,USD,0.00,DigiKey,https://www.digikey.com/en/products/result?keywords=ABX00173,F11,2026-12-01
-TOTAL must-buy priced (USD),,,,,USD,502.36,,,,
-TOTAL must-buy priced (EUR),,,,,EUR,29.99,,,,
+item,category,phase,priority,qty,unit_price,currency,subtotal,vendor,link,source,price_checked
+Slamtec RPLIDAR A1 (USB dongle included),sensor,1 lidar,must,1,99.95,USD,99.95,Adafruit,https://www.adafruit.com/product/4010,F1,2026-12-01
+Pololu 25D 12V 47:1 gearmotor with 48 CPR encoder (#4865),drivetrain,2 rover,must,4,53.95,USD,215.80,Pololu,https://www.pololu.com/product/4865,F22,2026-12-01
+Pololu 25D gearmotor bracket pair (#2676),drivetrain,2 rover,must,2,10.95,USD,21.90,Pololu,https://www.pololu.com/product/2676,F23,2026-12-01
+Pololu multi-hub wheel 80x10mm 2-pack (#3690),drivetrain,2 rover,must,2,11.95,USD,23.90,Pololu,https://www.pololu.com/product/3690,F24,2026-12-01
+"Pololu DRV8874 single motor driver (#4035), one per side",electronics,2 rover,must,2,11.94,USD,23.88,Pololu,https://www.pololu.com/product/4035,F25,2026-12-01
+"Adafruit 8xAA battery holder with switch (#875), motor battery",power,2 rover,must,1,5.95,USD,5.95,Adafruit,https://www.adafruit.com/product/875,F26,2026-12-01
+Adafruit BNO085 IMU (Qwiic),sensor,1 lidar,must,1,29.50,USD,29.50,Adafruit,https://www.adafruit.com/product/4754,F6,2026-12-01
+Logitech C270 webcam (list price; was on sale for $19.99),camera,2 rover,must,1,29.99,USD,29.99,Logitech,https://www.logitech.com/en-us/products/webcams/c270-hd-webcam.960-000694.html,F27,2026-12-01
+Prusament PLA 1 kg filament (skip if makerspace supplies it),frame,2 rover,must,1,29.99,USD,29.99,Prusa,https://www.prusa3d.com/product/prusament-pla-prusa-galaxy-black-1kg/,F30,2026-12-01
+SparkFun basic multimeter,tools,1 lidar,must,1,21.50,USD,21.50,SparkFun,https://www.sparkfun.com/products/12966,F10,2026-12-01
+Arduino Modulino Distance,sensor,2 rover,must,1,13.10,EUR,13.10,Arduino Store,https://store.arduino.cc/products/modulino-distance,F8,2026-12-01
+Arduino USB-C Hub 8-in-1,power,1 lidar,must,1,16.89,EUR,16.89,Arduino Store,https://store.arduino.cc/products/usb-c-hub-8-in-1,F9,2026-12-01
+USB-C PD power bank (board + lidar + camera),power,1 lidar,must,1,,,,any,,not checked,
+AA NiMH batteries + charger,power,2 rover,must,8,,,,any,,not checked,
+M3 screw/nut/heat-set insert assortment,frame,2 rover,must,1,,,,any,,not checked,
+"Wire (22 AWG), jumpers, small breadboard, zip ties",electronics,2 rover,must,1,,,,any,,not checked,
+Resistors for encoder voltage dividers (only if encoder outputs are 5 V),electronics,2 rover,maybe,1,,,,any,,not checked,
+Adafruit nylon M2.5 standoff set (board mounting),frame,2 rover,optional,1,16.95,USD,16.95,Adafruit,https://www.adafruit.com/product/3299,F31,2026-12-01
+Wider-angle USB webcam (easier piloting than 55 deg),camera,2 rover,optional,1,,,,any,,not checked,
+"Second Arduino Modulino Distance (rear, for safe reversing in auto mode)",sensor,2 rover,optional,1,13.10,EUR,13.10,Arduino Store,https://store.arduino.cc/products/modulino-distance,F8,2026-12-01
+ALTERNATIVE to drivetrain rows: DFRobot Devastator kit (metal motors),drivetrain,2 rover,alternative,1,84.90,USD,84.90,DFRobot,https://www.dfrobot.com/product-1477.html,F3,2026-12-01
+Arduino UNO Q 4GB (already owned),brain,,owned,1,79.00,USD,0.00,DigiKey,https://www.digikey.com/en/products/result?keywords=ABX00173,F11,2026-12-01
+JPL Open Source Rover parts list (later upgrade; excl. shipping and ~$500 extras),upgrade,upgrade,later,1,1421.18,USD,1421.18,"various (goBILDA, DigiKey...)",https://open-source-rover.readthedocs.io/en/latest/parts_list/index.html,F34,2026-12-01
+TOTAL phase 1 lidar priced (USD),,,,,,USD,150.95,,,,
+TOTAL phase 1 lidar priced (EUR),,,,,,EUR,16.89,,,,
+TOTAL all must-buy priced (USD),,,,,,USD,502.36,,,,
+TOTAL all must-buy priced (EUR),,,,,,EUR,29.99,,,,

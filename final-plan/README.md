@@ -4,6 +4,8 @@
 
 This replaces idea P1 (lidar SLAM rover) in [../arduino-uno-q-ideas/portfolio-standouts/](../arduino-uno-q-ideas/portfolio-standouts/README.md). Same core tech, different goal: not "map a hallway" but "map a space nobody can see into, and show it in a way a rescuer can use."
 
+**Public build repo:** this plan is also published as its own repo, `sar-lidar-rover`, on GitHub. Update both copies, or treat that repo as the main one.
+
 ## Files in this folder
 | File | What's in it |
 |---|---|
@@ -11,7 +13,15 @@ This replaces idea P1 (lidar SLAM rover) in [../arduino-uno-q-ideas/portfolio-st
 | [PARTS.md](PARTS.md) | What to buy beyond the UNO Q, with checked prices and links |
 | [HOW-LIDAR-WORKS.md](HOW-LIDAR-WORKS.md) | How lidar measures distance, how scans become a map, what SLAM is |
 | [BUILD-GUIDE.md](BUILD-GUIDE.md) | CAD frame design, power, wiring, firmware, the pilot app with live video + map, auto-explore mode, and a 16-week plan |
+| [UPGRADE-OSR.md](UPGRADE-OSR.md) | Later upgrade: move the lidar system onto NASA JPL's 6-wheel Open Source Rover |
 | [RESOURCES.md](RESOURCES.md) | Free courses, code, docs, and test standards to learn from |
+
+## Start here: the lidar system first
+You can build and test the whole lidar system **before the rover exists**. You only need the lidar, the UNO Q, the hub, and a power bank (phase 1 in [budget.csv](budget.csv)).
+1. Plot live scans in the app (week 1).
+2. Write your own ICP scan matcher (week 2).
+3. **Handheld mapping:** carry the lidar and board on a flat board and walk a hallway. `rf2o` estimates your motion from scans alone [F16], and `slam_toolbox` builds the map [F14]. You get a real map with no wheels at all (weeks 3–4).
+4. Then build the rover and put the working lidar system on it.
 
 ## Why search and rescue
 - Real teams already do this. DARPA's Subterranean Challenge (final event September 21–24, 2021) had robots "map, navigate, and search underground tunnel, urban, and cave spaces" for first responders [F13].
@@ -66,6 +76,11 @@ All accessed 2026-12-01. Prices change; check before buying.
 - [F30] Prusament PLA Prusa Galaxy Black 1 kg, Prusa — https://www.prusa3d.com/product/prusament-pla-prusa-galaxy-black-1kg/. $29.99; out of stock on 2026-12-01.
 - [F31] Adafruit Black Nylon Screw and Stand-off Set, M2.5 (#3299) — https://www.adafruit.com/product/3299. $16.95; 380 pieces.
 - [F32] Onshape for Education, PTC — https://www.onshape.com/en/education. Browser-based CAD with education plans; free terms not confirmed on this page.
+
+- [F33] nasa-jpl/open-source-rover, GitHub — https://github.com/nasa-jpl/open-source-rover. Scaled-down 6-wheel Mars rover design; rocker-bogie; 6-wheel Ackermann steering; aluminum; ~$1,600; mostly goBILDA parts; suggested add-ons; Onshape CAD; community Slack.
+- [F34] OSR parts list, JPL docs — https://open-source-rover.readthedocs.io/en/latest/parts_list/index.html. $1,421.18 before the 15% goBILDA education discount and shipping; ~$500 more for extras; Raspberry Pi 3/4/5; 3× RoboClaw 2×7A; 4S LiPo >14 V; no less than 100 person-hours.
+- [F35] nasa-jpl/osr-rover-code, GitHub — https://github.com/nasa-jpl/osr-rover-code. ROS 2 (tested on Foxy), Python 3, Gazebo simulation.
+- [F36] OSR LICENSE.txt — https://github.com/nasa-jpl/open-source-rover/blob/master/LICENSE.txt. Apache 2.0; © 2018 California Institute of Technology.
 
 F5 (TB6612) and F7 (4×AA holder) are no longer in the plan; kept so numbering stays stable.
 
